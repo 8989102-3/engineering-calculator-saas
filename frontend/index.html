@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Engineering Calculator SaaS"
+    >
+
+    <meta
+        name="theme-color"
+        content="#0f172a"
+    >
+
+    <title>
+        Engineering Calculator
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/styles.css"
+    >
+
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <div class="header-inner">
+
+        <div>
+
+            <h1>
+                Engineering Calculator
+            </h1>
+
+            <p class="subtitle">
+                Fluid Mechanics · Heat Transfer · Thermodynamics
+            </p>
+
+        </div>
+
+
+        <div
+            id="api-status"
+            class="api-status"
+        >
+            API: checking...
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- ================================================== -->
+    <!-- AUTHENTICATION -->
+    <!-- ================================================== -->
+
+    <section
+        id="auth-section"
+        class="panel auth-panel"
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Account
+                </h2>
+
+                <p>
+                    Sign in to save calculations and access history.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="auth-forms"
+            class="auth-grid"
+        >
+
+            <!-- LOGIN -->
+
+            <form
+                id="login-form"
+                class="auth-form"
+            >
+
+                <h3>
+                    Sign in
+                </h3>
+
+
+                <label>
+
+                    Email
+
+                    <input
+                        id="login-email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                    >
+
+                </label>
+
+
+                <label>
+
+                    Password
+
+                    <input
+                        id="login-password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Sign in
+                </button>
+
+
+                <div
+                    id="login-message"
+                    class="form-message"
+                ></div>
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <form
+                id="register-form"
+                class="auth-form"
+            >
+
+                <h3>
+                    Create account
+                </h3>
+
+
+                <label>
+
+                    Email
+
+                    <input
+                        id="register-email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                    >
+
+                </label>
+
+
+                <label>
+
+                    Password
+
+                    <input
+                        id="register-password"
+                        type="password"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Create account
+                </button>
+
+
+                <div
+                    id="register-message"
+                    class="form-message"
+                ></div>
+
+            </form>
+
+        </div>
+
+
+        <!-- LOGGED-IN USER -->
+
+        <div
+            id="user-panel"
+            class="user-panel hidden"
+        >
+
+            <div>
+
+                <strong id="user-email">
+                    user@example.com
+                </strong>
+
+                <span
+                    id="premium-badge"
+                    class="badge hidden"
+                >
+                    PREMIUM
+                </span>
+
+            </div>
+
+
+            <div
+                id="usage-display"
+                class="usage-display"
+            >
+                Usage: loading...
+            </div>
+
+
+            <button
+                id="logout-button"
+                class="secondary-button"
+                type="button"
+            >
+                Sign out
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================== -->
+    <!-- CALCULATOR -->
+    <!-- ================================================== -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Calculator
+                </h2>
+
+                <p>
+                    Select an engineering calculation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="calculator-controls">
+
+            <label>
+
+                Search
+
+                <input
+                    id="calculator-search"
+                    type="search"
+                    placeholder="Search calculators..."
+                >
+
+            </label>
+
+
+            <label>
+
+                Category
+
+                <select
+                    id="category-filter"
+                >
+
+                    <option value="">
+                        All categories
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Calculator
+
+                <select
+                    id="calculator-select"
+                >
+
+                    <option value="">
+                        Loading calculators...
+                    </option>
+
+                </select>
+
+            </label>
+
+        </div>
+
+
+        <div
+            id="calculator-description"
+            class="calculator-description"
+        ></div>
+
+
+        <form
+            id="calculator-form"
+            class="calculator-form"
+        ></form>
+
+
+        <div
+            id="calculation-error"
+            class="error-message hidden"
+        ></div>
+
+
+        <button
+            id="calculate-button"
+            type="button"
+            class="calculate-button"
+        >
+            Calculate
+        </button>
+
+
+        <section
+            id="result-panel"
+            class="result-panel hidden"
+        >
+
+            <div class="result-header">
+
+                <h3>
+                    Results
+                </h3>
+
+                <button
+                    id="copy-results-button"
+                    type="button"
+                    class="secondary-button"
+                >
+                    Copy results
+                </button>
+
+            </div>
+
+
+            <div
+                id="results"
+                class="results"
+            ></div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ================================================== -->
+    <!-- HISTORY -->
+    <!-- ================================================== -->
+
+    <section
+        id="history-section"
+        class="panel hidden"
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Calculation History
+                </h2>
+
+                <p>
+                    Your saved calculations.
+                </p>
+
+            </div>
+
+
+            <button
+                id="clear-history-button"
+                type="button"
+                class="danger-button"
+            >
+                Clear history
+            </button>
+
+        </div>
+
+
+        <div
+            id="history-empty"
+            class="empty-state"
+        >
+            No saved calculations yet.
+        </div>
+
+
+        <div
+            id="history-list"
+            class="history-list"
+        ></div>
+
+    </section>
+
+
+
+
+<!-- ================================================== -->
+<!-- PRICING -->
+<!-- ================================================== -->
+
+<section
+    id="pricing-section"
+    class="panel"
+>
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                Plans
+            </h2>
+
+            <p>
+                Choose the plan that fits your engineering workflow.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="pricing-grid"
+        class="pricing-grid"
+    >
+
+        <article class="pricing-card">
+
+            <h3>
+                Free
+            </h3>
+
+            <div
+                id="free-plan-limit"
+                class="pricing-limit"
+            >
+                Loading...
+            </div>
+
+            <p>
+                Access to the engineering calculator platform.
+            </p>
+
+        </article>
+
+
+        <article
+            id="premium-pricing-card"
+            class="pricing-card premium-card"
+        >
+
+            <h3>
+                Premium
+            </h3>
+
+            <div
+                id="premium-plan-limit"
+                class="pricing-limit"
+            >
+                Loading...
+            </div>
+
+            <p>
+                Higher calculation limits and premium access.
+            </p>
+
+            <button
+                id="upgrade-button"
+                type="button"
+                class="calculate-button"
+            >
+                Upgrade to Premium
+            </button>
+
+            <div
+                id="billing-message"
+                class="form-message"
+            ></div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+    <p>
+        Engineering Calculator SaaS
+    </p>
+
+</footer>
+
+
+<script
+    src="/app.js"
+></script>
+
+</body>
+
+</html>

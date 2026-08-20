@@ -1,0 +1,184 @@
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        #f4f6f8;
+
+    color:
+        #1f2937;
+
+}
+
+
+header {
+
+    padding:
+        32px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+}
+
+
+header h1 {
+
+    margin:
+        0 0 8px 0;
+
+}
+
+
+header p {
+
+    margin:
+        0;
+
+    opacity:
+        0.8;
+
+}
+
+
+main {
+
+    max-width:
+        1000px;
+
+    margin:
+        32px auto;
+
+    padding:
+        0 20px;
+
+}
+
+
+section {
+
+    background:
+        white;
+
+    border-radius:
+        10px;
+
+    padding:
+        24px;
+
+    margin-bottom:
+        20px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.06);
+
+}
+
+
+label {
+
+    display:
+        block;
+
+    font-weight:
+        600;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+select,
+input,
+button {
+
+    width:
+        100%;
+
+    padding:
+        10px;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius:
+        6px;
+
+    font-size:
+        15px;
+
+}
+
+
+button {
+
+    margin-top:
+        16px;
+
+    background:
+        #111827;
+
+    color:
+        white;
+
+    cursor:
+        pointer;
+
+}
+
+
+button:hover {
+
+    opacity:
+        0.9;
+
+}
+
+
+.result-row {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    padding:
+        10px 0;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+}
+
+
+.error {
+
+    color:
+        #b91c1c;
+
+}
+
+
+.calculator-description {
+
+    color:
+        #6b7280;
+
+}

@@ -1,0 +1,37 @@
+
+from backend.core.dimensions import (
+    Dimension,
+    DIMENSIONLESS,
+    MASS,
+    LENGTH,
+    TIME,
+    TEMPERATURE,
+    CURRENT,
+    AMOUNT,
+    AREA,
+    VOLUME,
+    VELOCITY,
+    ACCELERATION,
+    FORCE,
+    PRESSURE,
+    ENERGY,
+    POWER,
+    DENSITY,
+    DYNAMIC_VISCOSITY,
+    KINEMATIC_VISCOSITY,
+    FLOW_RATE,
+    MOMENTUM,
+    MASS_FLOW_RATE,
+    SPECIFIC_ENERGY,
+    THERMAL_CONDUCTIVITY,
+    HEAT_TRANSFER_COEFFICIENT,
+    THERMAL_RESISTANCE,
+    get_dimension,
+    dimensions_match,
+    validate_dimensions,
+)
+
+from backend.core.dimensional_validation import (
+    validate_equation,
+    validate_sum,
+)
