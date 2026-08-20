@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: engineering_calculator
       POSTGRES_USER: engineering
-      POSTGRES_PASSWORD: EMkRd8o2p_hvoGOO9g5bmiZhLi0WvTH8-FbNlbjp6ik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     volumes:
       - engineering-calculator-postgres:/var/lib/postgresql/data
