@@ -1,0 +1,509 @@
+
+/* ============================================================
+   REGALIA — FINAL UX / STATES / RESPONSIVE SYSTEM
+   ============================================================ */
+
+/* ============================================================
+   GLOBAL SCROLL BEHAVIOR
+   ============================================================ */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+::selection {
+    background: rgba(103, 232, 249, 0.18);
+    color: #f8fafc;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.regalia-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(22px);
+
+    background:
+        rgba(3, 9, 16, 0.78) !important;
+
+    border-bottom:
+        1px solid rgba(148, 163, 184, 0.08) !important;
+}
+
+.regalia-header__inner {
+    min-height: 68px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+/* ============================================================
+   SECTION SPACING
+   ============================================================ */
+
+.regalia-main > section {
+    scroll-margin-top: 90px;
+}
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+
+.panel {
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.panel:hover {
+    border-color:
+        rgba(148, 163, 184, 0.14);
+}
+
+/* ============================================================
+   INPUT STATES
+   ============================================================ */
+
+input,
+select,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+input:disabled,
+select:disabled,
+button:disabled {
+    cursor: not-allowed !important;
+
+    opacity: 0.55;
+}
+
+/* ============================================================
+   LOADING STATE
+   ============================================================ */
+
+.is-loading {
+    position: relative;
+
+    color: transparent !important;
+
+    pointer-events: none;
+}
+
+.is-loading::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    left: 50%;
+    top: 50%;
+
+    margin:
+        -7.5px 0 0 -7.5px;
+
+    border:
+        2px solid rgba(148, 163, 184, 0.20);
+
+    border-top-color:
+        #67e8f9;
+
+    border-radius:
+        50%;
+
+    animation:
+        regalia-spin 700ms linear infinite;
+}
+
+@keyframes regalia-spin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+/* ============================================================
+   SUCCESS STATE
+   ============================================================ */
+
+.regalia-success {
+    border-color:
+        rgba(74, 222, 128, 0.22) !important;
+
+    box-shadow:
+        0 0 25px rgba(74, 222, 128, 0.035);
+}
+
+/* ============================================================
+   ERROR STATE
+   ============================================================ */
+
+.regalia-error {
+    border-color:
+        rgba(248, 113, 113, 0.24) !important;
+
+    box-shadow:
+        0 0 25px rgba(248, 113, 113, 0.035);
+}
+
+/* ============================================================
+   EMPTY STATES
+   ============================================================ */
+
+.empty-state::before {
+    content:
+        "∅";
+
+    display:
+        block;
+
+    margin-bottom:
+        8px;
+
+    color:
+        #334155;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        18px;
+}
+
+/* ============================================================
+   FOCUS ACCESSIBILITY
+   ============================================================ */
+
+:focus-visible {
+    outline:
+        2px solid rgba(103, 232, 249, 0.60);
+
+    outline-offset:
+        3px;
+}
+
+/* ============================================================
+   NAVIGATION HOVER INDICATOR
+   ============================================================ */
+
+.regalia-nav__item {
+    transition:
+        color 160ms ease,
+        background 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+.regalia-nav__item:hover {
+    transform:
+        translateY(-1px);
+}
+
+/* ============================================================
+   BUTTON INTERACTION
+   ============================================================ */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.danger-button:hover {
+    transform:
+        translateY(-1px);
+}
+
+.primary-button:active,
+.secondary-button:active,
+.danger-button:active {
+    transform:
+        translateY(0);
+}
+
+/* ============================================================
+   CALCULATOR SECTION ENTER
+   ============================================================ */
+
+.regalia-workspace {
+    position:
+        relative;
+}
+
+.regalia-workspace::before {
+    content:
+        "01";
+
+    position:
+        absolute;
+
+    top:
+        -12px;
+
+    right:
+        10px;
+
+    color:
+        rgba(148, 163, 184, 0.10);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        52px;
+
+    font-weight:
+        800;
+
+    line-height:
+        1;
+
+    pointer-events:
+        none;
+}
+
+/* ============================================================
+   HISTORY SECTION
+   ============================================================ */
+
+#history-section::before {
+    content:
+        "02";
+
+    position:
+        absolute;
+
+    right:
+        25px;
+
+    color:
+        rgba(148, 163, 184, 0.08);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        48px;
+
+    font-weight:
+        800;
+
+    pointer-events:
+        none;
+}
+
+/* ============================================================
+   PRICING SECTION
+   ============================================================ */
+
+#pricing-section {
+    position:
+        relative;
+}
+
+#pricing-section::before {
+    content:
+        "03";
+
+    position:
+        absolute;
+
+    right:
+        25px;
+
+    top:
+        18px;
+
+    color:
+        rgba(148, 163, 184, 0.08);
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        48px;
+
+    font-weight:
+        800;
+
+    pointer-events:
+        none;
+}
+
+/* ============================================================
+   DESKTOP CONTENT WIDTH
+   ============================================================ */
+
+.regalia-main {
+    width:
+        min(
+            calc(100% - 48px),
+            1420px
+        );
+
+    margin:
+        0 auto;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+    .regalia-header__inner {
+        min-height:
+            62px;
+    }
+
+    .regalia-main {
+        width:
+            min(
+                calc(100% - 32px),
+                1000px
+            );
+    }
+
+    .regalia-workspace::before,
+    #history-section::before,
+    #pricing-section::before {
+        display:
+            none;
+    }
+
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    html {
+        scroll-padding-top:
+            72px;
+    }
+
+    .regalia-header__inner {
+        min-height:
+            58px;
+
+        gap:
+            10px;
+    }
+
+    .regalia-main {
+        width:
+            calc(100% - 24px);
+    }
+
+    .regalia-page-header__eyebrow {
+        font-size:
+            8px;
+    }
+
+    .regalia-panel {
+        border-radius:
+            14px !important;
+    }
+
+    .regalia-sidebar {
+        border-radius:
+            12px;
+    }
+
+    .regalia-sidebar__item {
+        min-height:
+            40px;
+
+        font-size:
+            11px;
+    }
+
+    .regalia-result-card {
+        padding:
+            14px;
+    }
+
+}
+
+/* ============================================================
+   VERY SMALL SCREENS
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+    .regalia-brand__name {
+        font-size:
+            11px;
+    }
+
+    #api-status {
+        display:
+            none;
+    }
+
+    .regalia-page-header__title {
+        font-size:
+            2.15rem;
+    }
+
+    .regalia-page-header__description {
+        font-size:
+            12px;
+    }
+
+    .regalia-panel {
+        padding:
+            14px !important;
+    }
+
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:
+            auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+
+}

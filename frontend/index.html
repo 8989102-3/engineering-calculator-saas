@@ -28,7 +28,52 @@
 
     <link
         rel="stylesheet"
-        href="/styles.css"
+        href="/css/regalia.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-layout.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-premium.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-calculator.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-inputs.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-results.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-history-pricing.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-auth.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-hero.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/regalia-ux.css"
     >
 
 </head>
@@ -36,520 +81,702 @@
 
 <body>
 
-<header class="site-header">
+<div class="regalia-app">
 
-    <div class="header-inner">
+    <!-- =====================================================
+         REGALIA HEADER
+         ===================================================== -->
 
-        <div>
+    <header class="regalia-header site-header">
 
-            <h1>
-                Engineering Calculator
+        <div class="regalia-header__inner header-inner">
+
+            <a href="/" class="regalia-brand">
+
+                <div class="regalia-brand__mark">
+                    R
+                </div>
+
+                <div>
+                    <div class="regalia-brand__name">
+                        REGALIA
+                    </div>
+
+                    <div class="regalia-brand__tagline">
+                        Engineering Intelligence
+                    </div>
+                </div>
+
+            </a>
+
+            <nav class="regalia-nav">
+
+                <a
+                    href="#calculator-section"
+                    class="regalia-nav__item is-active"
+                >
+                    Calculators
+                </a>
+
+                <a
+                    href="#history-section"
+                    class="regalia-nav__item"
+                >
+                    History
+                </a>
+
+                <a
+                    href="#pricing-section"
+                    class="regalia-nav__item"
+                >
+                    Plans
+                </a>
+
+            </nav>
+
+            <div
+                id="api-status"
+                class="api-status"
+            >
+                API: checking...
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN APPLICATION
+         ===================================================== -->
+
+    <main class="regalia-main container">
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <section class="regalia-page-header">
+
+            <div class="regalia-page-header__eyebrow">
+                ENGINEERING CALCULATION PLATFORM
+            </div>
+
+            <h1 class="regalia-page-header__title">
+                Engineering calculations,
+                <br>
+                without the friction.
             </h1>
 
-            <p class="subtitle">
-                Fluid Mechanics · Heat Transfer · Thermodynamics
+            <p class="regalia-page-header__description">
+                A precision engineering workspace for
+                fluid mechanics, heat transfer,
+                thermodynamics, and beyond.
             </p>
 
-        </div>
+        </section>
 
 
-        <div
-            id="api-status"
-            class="api-status"
-        >
-            API: checking...
-        </div>
-
-    </div>
-
-</header>
-
-
-<main class="container">
-
-
-    <!-- ================================================== -->
-    <!-- AUTHENTICATION -->
-    <!-- ================================================== -->
-
-    <section
-        id="auth-section"
-        class="panel auth-panel"
-    >
-
-        <div class="section-heading">
-
-            <div>
-
-                <h2>
-                    Account
-                </h2>
-
-                <p>
-                    Sign in to save calculations and access history.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div
-            id="auth-forms"
-            class="auth-grid"
-        >
-
-            <!-- LOGIN -->
-
-            <form
-                id="login-form"
-                class="auth-form"
-            >
-
-                <h3>
-                    Sign in
-                </h3>
-
-
-                <label>
-
-                    Email
-
-                    <input
-                        id="login-email"
-                        type="email"
-                        required
-                        autocomplete="email"
-                    >
-
-                </label>
-
-
-                <label>
-
-                    Password
-
-                    <input
-                        id="login-password"
-                        type="password"
-                        required
-                        autocomplete="current-password"
-                    >
-
-                </label>
-
-
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
-                    Sign in
-                </button>
-
-
-                <div
-                    id="login-message"
-                    class="form-message"
-                ></div>
-
-            </form>
-
-
-            <!-- REGISTER -->
-
-            <form
-                id="register-form"
-                class="auth-form"
-            >
-
-                <h3>
-                    Create account
-                </h3>
-
-
-                <label>
-
-                    Email
-
-                    <input
-                        id="register-email"
-                        type="email"
-                        required
-                        autocomplete="email"
-                    >
-
-                </label>
-
-
-                <label>
-
-                    Password
-
-                    <input
-                        id="register-password"
-                        type="password"
-                        minlength="8"
-                        required
-                        autocomplete="new-password"
-                    >
-
-                </label>
-
-
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
-                    Create account
-                </button>
-
-
-                <div
-                    id="register-message"
-                    class="form-message"
-                ></div>
-
-            </form>
-
-        </div>
-
-
-        <!-- LOGGED-IN USER -->
-
-        <div
-            id="user-panel"
-            class="user-panel hidden"
-        >
-
-            <div>
-
-                <strong id="user-email">
-                    user@example.com
-                </strong>
-
-                <span
-                    id="premium-badge"
-                    class="badge hidden"
-                >
-                    PREMIUM
-                </span>
-
-            </div>
-
-
-            <div
-                id="usage-display"
-                class="usage-display"
-            >
-                Usage: loading...
-            </div>
-
-
-            <button
-                id="logout-button"
-                class="secondary-button"
-                type="button"
-            >
-                Sign out
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================================================== -->
-    <!-- CALCULATOR -->
-    <!-- ================================================== -->
-
-    <section class="panel">
-
-        <div class="section-heading">
-
-            <div>
-
-                <h2>
-                    Calculator
-                </h2>
-
-                <p>
-                    Select an engineering calculation.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="calculator-controls">
-
-            <label>
-
-                Search
-
-                <input
-                    id="calculator-search"
-                    type="search"
-                    placeholder="Search calculators..."
-                >
-
-            </label>
-
-
-            <label>
-
-                Category
-
-                <select
-                    id="category-filter"
-                >
-
-                    <option value="">
-                        All categories
-                    </option>
-
-                </select>
-
-            </label>
-
-
-            <label>
-
-                Calculator
-
-                <select
-                    id="calculator-select"
-                >
-
-                    <option value="">
-                        Loading calculators...
-                    </option>
-
-                </select>
-
-            </label>
-
-        </div>
-
-
-        <div
-            id="calculator-description"
-            class="calculator-description"
-        ></div>
-
-
-        <form
-            id="calculator-form"
-            class="calculator-form"
-        ></form>
-
-
-        <div
-            id="calculation-error"
-            class="error-message hidden"
-        ></div>
-
-
-        <button
-            id="calculate-button"
-            type="button"
-            class="calculate-button"
-        >
-            Calculate
-        </button>
-
+        <!-- =================================================
+             AUTHENTICATION
+             ================================================= -->
 
         <section
-            id="result-panel"
-            class="result-panel hidden"
+            id="auth-section"
+            class="panel auth-panel"
         >
 
-            <div class="result-header">
+            <div class="section-heading">
 
-                <h3>
-                    Results
-                </h3>
+                <div>
+
+                    <h2>
+                        Account
+                    </h2>
+
+                    <p>
+                        Sign in to save calculations,
+                        access history, and unlock
+                        premium engineering tools.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- AUTH FORMS -->
+
+            <div
+                id="auth-forms"
+                class="auth-grid"
+            >
+
+                <!-- LOGIN -->
+
+                <form
+                    id="login-form"
+                    class="auth-form"
+                >
+
+                    <h3>
+                        Sign in
+                    </h3>
+
+                    <label>
+                        Email
+
+                        <input
+                            id="login-email"
+                            type="email"
+                            required
+                            autocomplete="email"
+                        >
+                    </label>
+
+                    <label>
+                        Password
+
+                        <input
+                            id="login-password"
+                            type="password"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Sign in
+                    </button>
+
+                    <div
+                        id="login-message"
+                        class="form-message"
+                    ></div>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <form
+                    id="register-form"
+                    class="auth-form"
+                >
+
+                    <h3>
+                        Create account
+                    </h3>
+
+                    <label>
+                        Email
+
+                        <input
+                            id="register-email"
+                            type="email"
+                            required
+                            autocomplete="email"
+                        >
+                    </label>
+
+                    <label>
+                        Password
+
+                        <input
+                            id="register-password"
+                            type="password"
+                            minlength="8"
+                            required
+                            autocomplete="new-password"
+                        >
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Create account
+                    </button>
+
+                    <div
+                        id="register-message"
+                        class="form-message"
+                    ></div>
+
+                </form>
+
+            </div>
+
+
+            <!-- LOGGED IN USER -->
+
+            <div
+                id="user-panel"
+                class="user-panel hidden"
+            >
+
+                <div>
+
+                    <strong id="user-email">
+                        user@example.com
+                    </strong>
+
+                    <span
+                        id="premium-badge"
+                        class="badge hidden"
+                    >
+                        PREMIUM
+                    </span>
+
+                </div>
+
+                <div
+                    id="usage-display"
+                    class="usage-display"
+                >
+                    Usage: loading...
+                </div>
 
                 <button
-                    id="copy-results-button"
-                    type="button"
+                    id="logout-button"
                     class="secondary-button"
+                    type="button"
                 >
-                    Copy results
+                    Sign out
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ENGINEERING WORKSPACE
+             ================================================= -->
+
+        <section
+            id="calculator-section"
+            class="regalia-workspace"
+        >
+
+            <!-- SIDEBAR -->
+
+            <aside class="regalia-sidebar">
+
+                <div class="regalia-sidebar__label">
+                    DISCIPLINES
+                </div>
+
+                <button
+                    class="regalia-sidebar__item is-active"
+                    type="button"
+                >
+                    Fluid Mechanics
+                </button>
+
+                <button
+                    class="regalia-sidebar__item"
+                    type="button"
+                >
+                    Heat Transfer
+                </button>
+
+                <button
+                    class="regalia-sidebar__item"
+                    type="button"
+                >
+                    Thermodynamics
+                </button>
+
+                <button
+                    class="regalia-sidebar__item"
+                    type="button"
+                >
+                    All Calculators
+                </button>
+
+            </aside>
+
+
+            <!-- MAIN WORKSPACE -->
+
+            <div class="regalia-content">
+
+                <section class="panel regalia-panel">
+
+                    <div class="regalia-panel__header">
+
+                        <div>
+
+                            <div class="regalia-page-header__eyebrow">
+                                CALCULATOR WORKSPACE
+                            </div>
+
+                            <h2 class="regalia-panel__title">
+                                Select an engineering calculation
+                            </h2>
+
+                            <p class="regalia-panel__description">
+                                Find the model you need,
+                                define your parameters,
+                                and obtain a precise result.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CALCULATOR DISCOVERY -->
+
+                    <div class="calculator-controls">
+
+                        <label>
+                            Search
+
+                            <input
+                                id="calculator-search"
+                                type="search"
+                                placeholder="Search calculators..."
+                            >
+                        </label>
+
+
+                        <label>
+                            Category
+
+                            <select id="category-filter">
+
+                                <option value="">
+                                    All categories
+                                </option>
+
+                            </select>
+
+                        </label>
+
+
+                        <label>
+                            Calculator
+
+                            <select id="calculator-select">
+
+                                <option value="">
+                                    Loading calculators...
+                                </option>
+
+                            </select>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div
+                        id="calculator-description"
+                        class="calculator-description"
+                    ></div>
+
+
+                    <!-- CALCULATOR -->
+
+                    <div class="regalia-calculator-grid">
+
+                        <div class="regalia-calculator-inputs">
+
+                            <div class="regalia-panel__header">
+
+                                <div>
+
+                                    <h3 class="regalia-panel__title">
+                                        Parameters
+                                    </h3>
+
+                                    <p class="regalia-panel__description">
+                                        Enter the required engineering
+                                        quantities.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <form
+                                id="calculator-form"
+                                class="calculator-form"
+                            ></form>
+
+
+                            <div
+                                id="calculation-error"
+                                class="error-message hidden"
+                            ></div>
+
+
+                            <button
+                                id="calculate-button"
+                                type="button"
+                                class="primary-button calculate-button"
+                            >
+                                Calculate
+                            </button>
+
+                        </div>
+
+
+                        <!-- RESULTS -->
+
+                        <div class="regalia-calculator-results">
+
+                            <section
+                                id="result-panel"
+                                class="result-panel hidden"
+                            >
+
+                                <div class="result-header">
+
+                                    <div>
+
+                                        <div class="regalia-page-header__eyebrow">
+                                            ANALYSIS OUTPUT
+                                        </div>
+
+                                        <h3>
+                                            Results
+                                        </h3>
+
+                                    </div>
+
+                                    <button
+                                        id="copy-results-button"
+                                        type="button"
+                                        class="secondary-button"
+                                    >
+                                        Copy
+                                    </button>
+
+                                </div>
+
+
+                                <div
+                                    id="results"
+                                    class="results"
+                                ></div>
+
+                            </section>
+
+
+                            <div
+                                class="regalia-result-card"
+                            >
+
+                                <div class="regalia-result-card__label">
+                                    ENGINEERING MODE
+                                </div>
+
+                                <div class="regalia-result-card__value">
+                                    SI / PRECISION
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORY
+             ================================================= -->
+
+        <section
+            id="history-section"
+            class="panel regalia-panel hidden"
+        >
+
+            <div class="regalia-panel__header">
+
+                <div>
+
+                    <div class="regalia-page-header__eyebrow">
+                        CALCULATION ARCHIVE
+                    </div>
+
+                    <h2 class="regalia-panel__title">
+                        Calculation History
+                    </h2>
+
+                    <p class="regalia-panel__description">
+                        Review and revisit your saved engineering work.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="clear-history-button"
+                    type="button"
+                    class="danger-button"
+                >
+                    Clear history
                 </button>
 
             </div>
 
 
             <div
-                id="results"
-                class="results"
+                id="history-empty"
+                class="empty-state"
+            >
+                No saved calculations yet.
+            </div>
+
+
+            <div
+                id="history-list"
+                class="history-list"
             ></div>
 
         </section>
 
-    </section>
+
+        <!-- =================================================
+             PRICING
+             ================================================= -->
+
+        <section
+            id="pricing-section"
+            class="panel regalia-panel"
+        >
+
+            <div class="regalia-panel__header">
+
+                <div>
+
+                    <div class="regalia-page-header__eyebrow">
+                        PLATFORM ACCESS
+                    </div>
+
+                    <h2 class="regalia-panel__title">
+                        Choose your engineering workspace
+                    </h2>
+
+                    <p class="regalia-panel__description">
+                        Start with the core platform or unlock
+                        higher calculation limits.
+                    </p>
+
+                </div>
+
+            </div>
 
 
-    <!-- ================================================== -->
-    <!-- HISTORY -->
-    <!-- ================================================== -->
+            <div
+                id="pricing-grid"
+                class="pricing-grid"
+            >
 
-    <section
-        id="history-section"
-        class="panel hidden"
-    >
+                <article class="pricing-card">
 
-        <div class="section-heading">
+                    <h3>
+                        Free
+                    </h3>
+
+                    <div
+                        id="free-plan-limit"
+                        class="pricing-limit"
+                    >
+                        Loading...
+                    </div>
+
+                    <p>
+                        Access to the engineering
+                        calculator platform.
+                    </p>
+
+                </article>
+
+
+                <article
+                    id="premium-pricing-card"
+                    class="pricing-card premium-card"
+                >
+
+                    <h3>
+                        Premium
+                    </h3>
+
+                    <div
+                        id="premium-plan-limit"
+                        class="pricing-limit"
+                    >
+                        Loading...
+                    </div>
+
+                    <p>
+                        Higher calculation limits
+                        and premium access.
+                    </p>
+
+                    <button
+                        id="upgrade-button"
+                        type="button"
+                        class="primary-button"
+                    >
+                        Upgrade to Premium
+                    </button>
+
+                    <div
+                        id="billing-message"
+                        class="form-message"
+                    ></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="regalia-footer site-footer">
+
+        <div class="regalia-footer__inner">
 
             <div>
-
-                <h2>
-                    Calculation History
-                </h2>
-
-                <p>
-                    Your saved calculations.
-                </p>
-
+                REGALIA
             </div>
 
-
-            <button
-                id="clear-history-button"
-                type="button"
-                class="danger-button"
-            >
-                Clear history
-            </button>
+            <div>
+                Engineering Calculation Platform
+            </div>
 
         </div>
 
+    </footer>
 
-        <div
-            id="history-empty"
-            class="empty-state"
-        >
-            No saved calculations yet.
-        </div>
+</div>
 
 
-        <div
-            id="history-list"
-            class="history-list"
-        ></div>
-
-    </section>
-
-
-
-
-<!-- ================================================== -->
-<!-- PRICING -->
-<!-- ================================================== -->
-
-<section
-    id="pricing-section"
-    class="panel"
->
-
-    <div class="section-heading">
-
-        <div>
-
-            <h2>
-                Plans
-            </h2>
-
-            <p>
-                Choose the plan that fits your engineering workflow.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div
-        id="pricing-grid"
-        class="pricing-grid"
-    >
-
-        <article class="pricing-card">
-
-            <h3>
-                Free
-            </h3>
-
-            <div
-                id="free-plan-limit"
-                class="pricing-limit"
-            >
-                Loading...
-            </div>
-
-            <p>
-                Access to the engineering calculator platform.
-            </p>
-
-        </article>
-
-
-        <article
-            id="premium-pricing-card"
-            class="pricing-card premium-card"
-        >
-
-            <h3>
-                Premium
-            </h3>
-
-            <div
-                id="premium-plan-limit"
-                class="pricing-limit"
-            >
-                Loading...
-            </div>
-
-            <p>
-                Higher calculation limits and premium access.
-            </p>
-
-            <button
-                id="upgrade-button"
-                type="button"
-                class="calculate-button"
-            >
-                Upgrade to Premium
-            </button>
-
-            <div
-                id="billing-message"
-                class="form-message"
-            ></div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-<footer class="site-footer">
-
-    <p>
-        Engineering Calculator SaaS
-    </p>
-
-</footer>
-
-
-<script
-    src="/app.js"
-></script>
+<script src="/app.js"></script>
 
 </body>
 

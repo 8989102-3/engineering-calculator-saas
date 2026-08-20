@@ -1,0 +1,380 @@
+
+/* ============================================================
+   REGALIA — AUTHENTICATION / ACCOUNT EXPERIENCE
+   ============================================================ */
+
+#auth-section {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 26px;
+
+    background:
+        radial-gradient(
+            650px 260px at 0% 0%,
+            rgba(56,189,248,0.075),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(13,27,44,0.94),
+            rgba(6,14,24,0.94)
+        ) !important;
+}
+
+#auth-section::after {
+    content: "SECURE ENGINEERING WORKSPACE";
+
+    position: absolute;
+    top: 22px;
+    right: 24px;
+
+    color: rgba(103,232,249,0.42);
+
+    font-family:
+        "JetBrains Mono",
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+/* ============================================================
+   AUTH HEADER
+   ============================================================ */
+
+#auth-section .section-heading {
+    margin-bottom: 22px;
+}
+
+#auth-section .section-heading h2 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 1.2rem;
+    font-weight: 680;
+
+    letter-spacing: -0.035em;
+}
+
+#auth-section .section-heading p {
+    max-width: 650px;
+
+    margin: 8px 0 0;
+
+    color: #7f91a7;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   AUTH GRID
+   ============================================================ */
+
+.auth-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+/* ============================================================
+   AUTH CARDS
+   ============================================================ */
+
+.auth-form {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 20px !important;
+
+    background:
+        rgba(3,9,16,0.46) !important;
+
+    border:
+        1px solid rgba(148,163,184,0.10) !important;
+
+    border-radius:
+        14px !important;
+}
+
+.auth-form::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 18px;
+    right: 18px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(103,232,249,0.24),
+            transparent
+        );
+}
+
+.auth-form h3 {
+    margin: 0 0 4px;
+
+    color: #eaf7ff;
+
+    font-size: 1rem;
+    font-weight: 650;
+
+    letter-spacing: -0.025em;
+}
+
+.auth-form label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    color: #8192a7 !important;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size: 9px !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+.auth-form input {
+    width: 100%;
+    box-sizing: border-box;
+
+    min-height: 44px;
+
+    margin: 0;
+
+    font-family:
+        Inter,
+        system-ui,
+        sans-serif;
+
+    font-size: 13px;
+
+    letter-spacing: normal;
+
+    text-transform: none;
+}
+
+.auth-form .primary-button {
+    width: 100%;
+
+    margin-top: 4px;
+}
+
+/* ============================================================
+   FORM MESSAGES
+   ============================================================ */
+
+.form-message {
+    min-height: 17px;
+
+    color: #718197;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.form-message:not(:empty) {
+    padding:
+        8px 10px;
+
+    background:
+        rgba(56,189,248,0.045);
+
+    border:
+        1px solid rgba(56,189,248,0.09);
+
+    border-radius:
+        7px;
+}
+
+/* ============================================================
+   LOGGED-IN USER PANEL
+   ============================================================ */
+
+#user-panel {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        auto;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 16px;
+
+    background:
+        rgba(3,9,16,0.48);
+
+    border:
+        1px solid rgba(103,232,249,0.12);
+
+    border-radius:
+        12px;
+}
+
+#user-panel > div:first-child {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+#user-email {
+    overflow: hidden;
+
+    color: #dceaf5;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size: 11px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#premium-badge {
+    flex-shrink: 0;
+
+    padding:
+        4px 8px !important;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px !important;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.08em;
+}
+
+#usage-display {
+    padding:
+        7px 10px;
+
+    background:
+        rgba(148,163,184,0.035);
+
+    border:
+        1px solid rgba(148,163,184,0.08);
+
+    border-radius:
+        7px;
+
+    color:
+        #718197 !important;
+
+    font-size:
+        9px !important;
+
+    white-space:
+        nowrap;
+}
+
+#logout-button {
+    min-height:
+        36px;
+
+    padding:
+        0 12px;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.07em;
+
+    text-transform:
+        uppercase;
+}
+
+/* ============================================================
+   HIDDEN STATE
+   ============================================================ */
+
+.hidden {
+    display:
+        none !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 760px) {
+
+    #auth-section::after {
+        display:
+            none;
+    }
+
+    .auth-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    #user-panel {
+        grid-template-columns:
+            1fr;
+
+        align-items:
+            stretch;
+    }
+
+    #usage-display {
+        text-align:
+            center;
+    }
+
+    #logout-button {
+        width:
+            100%;
+    }
+}

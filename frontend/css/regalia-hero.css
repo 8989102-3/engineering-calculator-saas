@@ -1,0 +1,520 @@
+
+/* ============================================================
+   REGALIA — PREMIUM HERO
+   ============================================================ */
+
+.regalia-page-header {
+    position: relative;
+
+    padding:
+        58px 0 48px;
+
+    overflow: hidden;
+}
+
+/* Atmospheric engineering glow */
+
+.regalia-page-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 620px;
+    height: 420px;
+
+    left: -220px;
+    top: -180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(56,189,248,0.105),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+.regalia-page-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 300px;
+
+    right: -180px;
+    top: -120px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(103,232,249,0.06),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+/* ============================================================
+   EYEBROW
+   ============================================================ */
+
+.regalia-page-header__eyebrow {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    color: #67e8f9;
+
+    font-family:
+        "JetBrains Mono",
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.regalia-page-header__eyebrow::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #67e8f9;
+
+    box-shadow:
+        0 0 10px rgba(103,232,249,0.7);
+}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+
+.regalia-page-header__title {
+    position: relative;
+    z-index: 1;
+
+    max-width: 850px;
+
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size:
+        clamp(
+            2.5rem,
+            6vw,
+            4.8rem
+        );
+
+    font-weight: 720;
+
+    line-height: 0.98;
+
+    letter-spacing:
+        -0.065em;
+
+    text-wrap: balance;
+}
+
+.regalia-page-header__title::selection {
+    background:
+        rgba(103,232,249,0.25);
+}
+
+/* ============================================================
+   DESCRIPTION
+   ============================================================ */
+
+.regalia-page-header__description {
+    position: relative;
+    z-index: 1;
+
+    max-width: 680px;
+
+    margin:
+        22px 0 0;
+
+    color:
+        #8798ad;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.75;
+}
+
+/* ============================================================
+   HERO METADATA
+   ============================================================ */
+
+.regalia-page-header__description::after {
+    content:
+        "SI UNITS  •  PRECISION MODE  •  ENGINEERING WORKSPACE";
+
+    display:
+        block;
+
+    margin-top:
+        20px;
+
+    color:
+        #475569;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.12em;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.regalia-nav {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        4px;
+}
+
+.regalia-nav__item {
+    position:
+        relative;
+
+    padding:
+        9px 12px;
+
+    color:
+        #718197;
+
+    border:
+        1px solid transparent;
+
+    border-radius:
+        8px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        600;
+
+    text-decoration:
+        none;
+
+    transition:
+        color 160ms ease,
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.regalia-nav__item:hover {
+    color:
+        #dceaf5;
+
+    background:
+        rgba(56,189,248,0.045);
+
+    border-color:
+        rgba(103,232,249,0.08);
+}
+
+.regalia-nav__item.is-active {
+    color:
+        #c9f7ff;
+
+    background:
+        rgba(56,189,248,0.07);
+
+    border-color:
+        rgba(103,232,249,0.12);
+}
+
+.regalia-nav__item.is-active::after {
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    bottom:
+        -1px;
+
+    width:
+        18px;
+
+    height:
+        2px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        999px;
+
+    background:
+        #67e8f9;
+
+    box-shadow:
+        0 0 10px rgba(103,232,249,0.55);
+}
+
+/* ============================================================
+   BRAND
+   ============================================================ */
+
+.regalia-brand {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    color:
+        inherit;
+
+    text-decoration:
+        none;
+}
+
+.regalia-brand__mark {
+    position:
+        relative;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    border:
+        1px solid rgba(103,232,249,0.28);
+
+    border-radius:
+        9px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(56,189,248,0.12),
+            rgba(56,189,248,0.025)
+        );
+
+    color:
+        #a5f3fc;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        13px;
+
+    font-weight:
+        800;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        0 0 22px rgba(56,189,248,0.06);
+}
+
+.regalia-brand__name {
+    color:
+        #f8fafc;
+
+    font-size:
+        13px;
+
+    font-weight:
+        750;
+
+    letter-spacing:
+        0.11em;
+}
+
+.regalia-brand__tagline {
+    margin-top:
+        2px;
+
+    color:
+        #475569;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        7px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        0.08em;
+
+    text-transform:
+        uppercase;
+}
+
+/* ============================================================
+   API STATUS
+   ============================================================ */
+
+#api-status {
+    min-width:
+        112px;
+
+    padding:
+        7px 10px;
+
+    border-radius:
+        7px;
+
+    text-align:
+        center;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        0.04em;
+}
+
+/* ============================================================
+   MAIN TRANSITION
+   ============================================================ */
+
+.regalia-workspace {
+    animation:
+        regalia-workspace-enter
+        450ms
+        cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes regalia-workspace-enter {
+
+    from {
+        opacity:
+            0;
+
+        transform:
+            translateY(12px);
+    }
+
+    to {
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .regalia-page-header {
+        padding:
+            42px 0 34px;
+    }
+
+    .regalia-page-header__title {
+        font-size:
+            clamp(
+                2.3rem,
+                8vw,
+                3.6rem
+            );
+    }
+
+    .regalia-nav {
+        display:
+            none;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .regalia-page-header {
+        padding:
+            30px 0 28px;
+    }
+
+    .regalia-page-header__title {
+        font-size:
+            2.55rem;
+
+        letter-spacing:
+            -0.055em;
+    }
+
+    .regalia-page-header__description {
+        font-size:
+            13px;
+    }
+
+    .regalia-page-header__description::after {
+        line-height:
+            1.8;
+    }
+
+    .regalia-brand__tagline {
+        display:
+            none;
+    }
+}

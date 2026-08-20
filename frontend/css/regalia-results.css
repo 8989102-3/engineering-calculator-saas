@@ -1,0 +1,405 @@
+
+/* ============================================================
+   REGALIA — ENGINEERING RESULTS SYSTEM
+   ============================================================ */
+
+.regalia-calculator-results {
+    position: relative;
+}
+
+/* ============================================================
+   RESULT PANEL
+   ============================================================ */
+
+#result-panel {
+    position: relative;
+    overflow: hidden;
+
+    padding: 20px !important;
+
+    background:
+        radial-gradient(
+            500px 260px at 100% 0%,
+            rgba(103, 232, 249, 0.09),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(14, 35, 52, 0.96),
+            rgba(5, 13, 23, 0.96)
+        ) !important;
+
+    border:
+        1px solid rgba(103, 232, 249, 0.18) !important;
+
+    border-radius:
+        17px !important;
+
+    box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255,255,255,0.035);
+}
+
+/* Top highlight */
+
+#result-panel::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(103,232,249,0.65),
+            transparent
+        );
+}
+
+/* ============================================================
+   RESULT HEADER
+   ============================================================ */
+
+#result-panel .result-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding-bottom: 17px;
+
+    border-bottom:
+        1px solid rgba(148,163,184,0.10) !important;
+}
+
+#result-panel .result-header h3 {
+    margin: 5px 0 0;
+
+    color:
+        #f8fafc !important;
+
+    font-size:
+        1.12rem;
+
+    font-weight:
+        680;
+
+    letter-spacing:
+        -0.035em;
+}
+
+#result-panel .result-header::after {
+    content:
+        "CALCULATION COMPLETE";
+
+    display:
+        block;
+
+    margin-top:
+        8px;
+
+    color:
+        #4ade80;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.12em;
+}
+
+/* ============================================================
+   RESULTS CONTENT
+   ============================================================ */
+
+#results {
+    position: relative;
+
+    margin-top:
+        15px;
+
+    padding:
+        4px 0 8px;
+
+    color:
+        #dceaf5 !important;
+
+    font-family:
+        "JetBrains Mono",
+        "SFMono-Regular",
+        Consolas,
+        monospace !important;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.8;
+
+    font-variant-numeric:
+        tabular-nums;
+
+    white-space:
+        pre-wrap;
+
+    overflow-x:
+        auto;
+}
+
+/* ============================================================
+   TEXT HIERARCHY
+   ============================================================ */
+
+#results strong {
+    color:
+        #f8fafc;
+}
+
+#results b {
+    color:
+        #dff8ff;
+}
+
+#results code {
+    color:
+        #a5f3fc;
+
+    font-family:
+        inherit;
+}
+
+/* ============================================================
+   RESULT TABLE SUPPORT
+   ============================================================ */
+
+#results table {
+    width:
+        100%;
+
+    border-collapse:
+        separate;
+
+    border-spacing:
+        0;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(148,163,184,0.10);
+
+    border-radius:
+        10px;
+}
+
+#results th {
+    padding:
+        10px;
+
+    background:
+        rgba(56,189,248,0.055);
+
+    color:
+        #7f91a7;
+
+    font-size:
+        9px;
+
+    text-align:
+        left;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.08em;
+}
+
+#results td {
+    padding:
+        10px;
+
+    border-top:
+        1px solid rgba(148,163,184,0.07);
+
+    color:
+        #dceaf5;
+}
+
+/* ============================================================
+   RESULT NUMBERS
+   ============================================================ */
+
+#results .result-value {
+    color:
+        #a5f3fc;
+
+    font-size:
+        1.2rem;
+
+    font-weight:
+        650;
+}
+
+#results .result-unit {
+    color:
+        #64748b;
+
+    font-size:
+        0.75rem;
+}
+
+/* ============================================================
+   COPY BUTTON
+   ============================================================ */
+
+#copy-results-button {
+    flex-shrink:
+        0;
+
+    min-height:
+        34px;
+
+    padding:
+        0 12px;
+
+    background:
+        rgba(56,189,248,0.055) !important;
+
+    border:
+        1px solid rgba(103,232,249,0.16) !important;
+
+    border-radius:
+        8px !important;
+
+    color:
+        #67e8f9 !important;
+
+    font-family:
+        "JetBrains Mono",
+        monospace;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.08em;
+
+    text-transform:
+        uppercase;
+}
+
+#copy-results-button:hover {
+    background:
+        rgba(56,189,248,0.10) !important;
+
+    border-color:
+        rgba(103,232,249,0.30) !important;
+}
+
+/* ============================================================
+   RESULT ANIMATION
+   ============================================================ */
+
+#result-panel:not(.hidden) {
+    animation:
+        regalia-result-enter
+        320ms
+        cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes regalia-result-enter {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(10px)
+            scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+/* ============================================================
+   RESULT STATUS INDICATOR
+   ============================================================ */
+
+.regalia-result-card {
+    position:
+        relative;
+
+    overflow:
+        hidden;
+}
+
+.regalia-result-card::before {
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    left:
+        0;
+
+    width:
+        2px;
+
+    height:
+        100%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #67e8f9,
+            rgba(103,232,249,0)
+        );
+}
+
+.regalia-result-card__value {
+    font-variant-numeric:
+        tabular-nums;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    #result-panel {
+        padding:
+            16px !important;
+    }
+
+    #result-panel .result-header {
+        gap:
+            12px;
+    }
+
+}
