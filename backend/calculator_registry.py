@@ -334,3 +334,16 @@ for _classical_mechanics_calculator in (
         _classical_mechanics_calculator
     )
 
+
+
+# ============================================================
+# MATHEMATICS CALCULATORS
+# ============================================================
+
+from backend.calculators.mathematics.register import (
+    register_mathematics_calculators,
+)
+
+register_mathematics_calculators(
+    registry
+)

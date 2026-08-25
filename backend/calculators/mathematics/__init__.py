@@ -1,0 +1,3 @@
+"""
+Regalia Mathematics calculator module.
+"""
