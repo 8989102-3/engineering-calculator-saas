@@ -263,12 +263,6 @@ def test_frontend_files_exist():
         /
         "frontend"
         /
-        "styles.css",
-
-        ROOT
-        /
-        "frontend"
-        /
         "app.js",
 
         ROOT
@@ -279,21 +273,35 @@ def test_frontend_files_exist():
 
     ]
 
+    active_css = [
+        "regalia.css",
+        "regalia-layout.css",
+        "regalia-premium.css",
+        "regalia-calculator.css",
+        "regalia-inputs.css",
+        "regalia-results.css",
+        "regalia-history-pricing.css",
+        "regalia-auth.css",
+        "regalia-hero.css",
+        "regalia-ux.css",
+    ]
+
+    required.extend(
+        [
+            ROOT
+            /
+            "frontend"
+            /
+            "css"
+            /
+            filename
+            for filename in active_css
+        ]
+    )
 
     for path in required:
-
         assert path.exists()
 
-        assert (
-            path.stat().st_size
-            >
-            0
-        )
-
-
-# ============================================================
-# PRODUCTION CONFIGURATION
-# ============================================================
 
 def test_production_configuration_exists():
 

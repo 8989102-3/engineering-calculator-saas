@@ -1,3 +1,5 @@
+from backend.calculators.classical_mechanics.registry_adapter import CLASSICAL_MECHANICS_CALCULATORS
+
 
 from backend.core.registry import CalculatorRegistry
 
@@ -320,3 +322,15 @@ registry.register(
 registry.register(
     BraytonCycleCalculator()
 )
+
+# ------------------------------------------------------------
+# CLASSICAL MECHANICS REGISTRATION
+# ------------------------------------------------------------
+
+for _classical_mechanics_calculator in (
+    CLASSICAL_MECHANICS_CALCULATORS
+):
+    registry.register(
+        _classical_mechanics_calculator
+    )
+

@@ -25,13 +25,28 @@ def test_frontend_files_exist():
     )
 
 
-    assert (
-        (
+    # Current Regalia frontend uses modular CSS layers.
+    active_css = [
+        "regalia.css",
+        "regalia-layout.css",
+        "regalia-premium.css",
+        "regalia-calculator.css",
+        "regalia-inputs.css",
+        "regalia-results.css",
+        "regalia-history-pricing.css",
+        "regalia-auth.css",
+        "regalia-hero.css",
+        "regalia-ux.css",
+    ]
+
+    for filename in active_css:
+        assert (
             FRONTEND
             /
-            "styles.css"
+            "css"
+            /
+            filename
         ).exists()
-    )
 
 
     assert (
@@ -174,17 +189,31 @@ def test_usage_ui_exists():
 
 def test_responsive_css_exists():
 
-    css = (
-        FRONTEND
-        /
-        "styles.css"
-    ).read_text(
-        encoding="utf-8"
-    )
+    active_css = [
+        "regalia.css",
+        "regalia-layout.css",
+        "regalia-premium.css",
+        "regalia-calculator.css",
+        "regalia-inputs.css",
+        "regalia-results.css",
+        "regalia-history-pricing.css",
+        "regalia-auth.css",
+        "regalia-hero.css",
+        "regalia-ux.css",
+    ]
 
+    css = ""
 
-    assert (
-        "@media"
-        in
-        css
-    )
+    for filename in active_css:
+
+        css += (
+            FRONTEND
+            /
+            "css"
+            /
+            filename
+        ).read_text(
+            encoding="utf-8"
+        )
+
+    assert "@media" in css
