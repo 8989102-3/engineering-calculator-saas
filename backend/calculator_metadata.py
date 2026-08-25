@@ -732,6 +732,320 @@ def has_calculator_metadata(
 
 
 # ============================================================
+# CLASSICAL MECHANICS VARIADIC METADATA
+# ============================================================
+
+CALCULATOR_METADATA.update({
+
+    "newtonian-mechanics-net-force-collinear": {
+
+        "inputs": {
+
+            "forces": {
+
+                "type":
+                    "number_list",
+
+                "label":
+                    "Forces",
+
+                "description":
+                    "Enter one or more signed collinear forces.",
+
+                "default":
+                    [10, -5, 20],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Net Force",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+
+    "momentum-impulse-conserved-total-momentum": {
+
+        "inputs": {
+
+            "momenta": {
+
+                "type":
+                    "number_list",
+
+                "label":
+                    "Momenta",
+
+                "description":
+                    "Enter one or more momentum values.",
+
+                "default":
+                    [10, 20, 30],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Total Momentum",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+
+    "statics-equilibrium-equilibrium-force-2d": {
+
+        "inputs": {
+
+            "forces": {
+
+                "type":
+                    "vector2_list",
+
+                "label":
+                    "2D Forces",
+
+                "description":
+                    "Enter one or more forces as [Fx, Fy].",
+
+                "default":
+                    [[10, 20], [-5, 3]],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Equilibrium Force",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+
+    "statics-equilibrium-equilibrium-moment": {
+
+        "inputs": {
+
+            "moments": {
+
+                "type":
+                    "number_list",
+
+                "label":
+                    "Moments",
+
+                "description":
+                    "Enter one or more signed moments.",
+
+                "default":
+                    [20, -10, 5],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Equilibrium Moment",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+
+    "statics-equilibrium-net-force-2d": {
+
+        "inputs": {
+
+            "forces": {
+
+                "type":
+                    "vector2_list",
+
+                "label":
+                    "2D Forces",
+
+                "description":
+                    "Enter one or more forces as [Fx, Fy].",
+
+                "default":
+                    [[10, 20], [-5, 3]],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Net Force",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+
+    "statics-equilibrium-net-moment": {
+
+        "inputs": {
+
+            "moments": {
+
+                "type":
+                    "number_list",
+
+                "label":
+                    "Moments",
+
+                "description":
+                    "Enter one or more signed moments.",
+
+                "default":
+                    [20, -10, 5],
+
+                "required":
+                    True,
+
+                "minimum":
+                    None,
+
+                "maximum":
+                    None,
+
+                "units":
+                    [],
+
+            },
+
+        },
+
+        "outputs": {
+
+            "result": {
+
+                "label":
+                    "Net Moment",
+
+                "unit":
+                    "",
+
+            },
+
+        },
+
+    },
+
+})
+
+
+# ============================================================
 # GENERIC METADATA GENERATION
 # ============================================================
 
@@ -742,60 +1056,98 @@ def generate_generic_metadata(
     calculator,
 ):
 
-    signature = inspect.signature(
-        calculator.calculate
+    """
+    Generate frontend metadata from the actual
+    calculator function signature.
+
+    Function-backed calculators may expose a generic
+    calculate(**inputs) wrapper. In that case, inspect
+    the original function stored on the calculator.
+    """
+
+    function = getattr(
+        calculator,
+        "function",
+        None,
     )
 
+    if not callable(function):
+
+        function = getattr(
+            calculator,
+            "calculate",
+            None,
+        )
+
+    if not callable(function):
+
+        return {
+            "inputs": {},
+            "outputs": {},
+            "metadata_source": "generic",
+        }
+
+    signature = inspect.signature(
+        function
+    )
 
     inputs = {}
 
+    for name, parameter in signature.parameters.items():
 
-    for name, parameter in (
-        signature.parameters.items()
-    ):
-
-        if (
-            parameter.kind
-            in (
-                inspect.Parameter.VAR_POSITIONAL,
-                inspect.Parameter.VAR_KEYWORD,
-            )
+        # Skip variadic parameters such as *args
+        # and **kwargs. They are implementation details,
+        # not frontend input fields.
+        if parameter.kind in (
+            inspect.Parameter.VAR_POSITIONAL,
+            inspect.Parameter.VAR_KEYWORD,
         ):
-
             continue
-
-
-        if (
-            parameter.default
-            is inspect.Parameter.empty
-        ):
-
-            default = None
-
-            required = True
-
-        else:
-
-            default = parameter.default
-
-            required = False
-
 
         annotation = parameter.annotation
 
+        default = (
+            None
+            if parameter.default
+            is inspect.Parameter.empty
+            else parameter.default
+        )
 
-        if annotation is float:
+        required = (
+            parameter.default
+            is inspect.Parameter.empty
+        )
 
+        # Resolve common annotations.
+        if annotation in (
+            int,
+            float,
+        ):
             field_type = "number"
 
-        elif annotation is int:
+        elif annotation is bool:
+            field_type = "checkbox"
 
-            field_type = "number"
-
-        else:
-
+        elif annotation is str:
             field_type = "text"
 
+        else:
+            # Handle postponed/string annotations.
+            annotation_text = str(
+                annotation
+            ).lower()
+
+            if (
+                "float" in annotation_text
+                or "int" in annotation_text
+            ):
+                field_type = "number"
+
+            elif "bool" in annotation_text:
+                field_type = "checkbox"
+
+            else:
+                field_type = "text"
 
         inputs[name] = {
 
@@ -805,7 +1157,7 @@ def generate_generic_metadata(
             "label":
                 name.replace(
                     "_",
-                    " "
+                    " ",
                 ).title(),
 
             "description":
@@ -825,9 +1177,7 @@ def generate_generic_metadata(
 
             "units":
                 [],
-
         }
-
 
     return {
 
@@ -839,7 +1189,6 @@ def generate_generic_metadata(
 
         "metadata_source":
             "generic",
-
     }
 
 

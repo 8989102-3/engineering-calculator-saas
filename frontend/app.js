@@ -912,6 +912,52 @@ function createField(
     field
 ) {
 
+    /*
+     * Variadic numeric input.
+     *
+     * Example:
+     *
+     * forces = [10, -5, 20]
+     *
+     * The generated controls allow the user
+     * to add/remove individual numeric values.
+     */
+
+    if (
+        field.type === "number_list"
+    ) {
+
+        return createNumberListField(
+            name,
+            field
+        );
+
+    }
+
+
+    /*
+     * Variadic 2D vector input.
+     *
+     * Example:
+     *
+     * forces = [
+     *     [10, 20],
+     *     [-5, 3]
+     * ]
+     */
+
+    if (
+        field.type === "vector2_list"
+    ) {
+
+        return createVector2ListField(
+            name,
+            field
+        );
+
+    }
+
+
     const wrapper =
         document.createElement(
             "div"
@@ -919,6 +965,9 @@ function createField(
 
     wrapper.className =
         "field-group";
+
+    wrapper.dataset.inputName =
+        name;
 
 
     const label =
@@ -963,7 +1012,8 @@ function createField(
 
 
     if (
-        field.default !== undefined
+        field.default !== undefined &&
+        field.default !== null
     ) {
 
         input.value =
@@ -1032,7 +1082,7 @@ function createField(
             const option =
                 document.createElement(
                     "option"
-                );
+            );
 
             option.value =
                 unitName;
@@ -1067,6 +1117,481 @@ function createField(
 
 
     return wrapper;
+
+}
+
+
+/*
+ * Create a repeatable scalar-value field.
+ */
+function createNumberListField(
+    name,
+    field
+) {
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+    wrapper.className =
+        "field-group";
+
+    wrapper.dataset.inputName =
+        name;
+
+
+    const label =
+        document.createElement(
+            "label"
+        );
+
+    label.textContent =
+        field.label ||
+        name;
+
+
+    wrapper.appendChild(
+        label
+    );
+
+
+    const description =
+        document.createElement(
+            "div"
+        );
+
+    description.className =
+        "field-description";
+
+    description.textContent =
+        field.description ||
+        "Enter one or more values.";
+
+    wrapper.appendChild(
+        description
+    );
+
+
+    const valuesContainer =
+        document.createElement(
+            "div"
+        );
+
+    valuesContainer.className =
+        "variadic-values";
+
+
+    const defaults =
+        Array.isArray(field.default) &&
+        field.default.length > 0
+        ?
+        field.default
+        :
+        [0];
+
+
+    defaults.forEach(
+        value => {
+
+            addNumberListValue(
+                valuesContainer,
+                value,
+                field
+            );
+
+        }
+    );
+
+
+    const addButton =
+        document.createElement(
+            "button"
+        );
+
+    addButton.type =
+        "button";
+
+    addButton.className =
+        "secondary-button";
+
+    addButton.textContent =
+        "Add Value";
+
+
+    addButton.addEventListener(
+        "click",
+        () => {
+
+            addNumberListValue(
+                valuesContainer,
+                0,
+                field
+            );
+
+        }
+    );
+
+
+    wrapper.appendChild(
+        valuesContainer
+    );
+
+    wrapper.appendChild(
+        addButton
+    );
+
+
+    return wrapper;
+
+}
+
+
+function addNumberListValue(
+    container,
+    value,
+    field
+) {
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "variadic-row";
+
+
+    const input =
+        document.createElement(
+            "input"
+        );
+
+    input.type =
+        "number";
+
+    input.step =
+        "any";
+
+    input.value =
+        value;
+
+
+    if (
+        field.minimum !== undefined &&
+        field.minimum !== null
+    ) {
+
+        input.min =
+            field.minimum;
+
+    }
+
+
+    if (
+        field.maximum !== undefined &&
+        field.maximum !== null
+    ) {
+
+        input.max =
+            field.maximum;
+
+    }
+
+
+    const removeButton =
+        document.createElement(
+            "button"
+        );
+
+    removeButton.type =
+        "button";
+
+    removeButton.className =
+        "secondary-button";
+
+    removeButton.textContent =
+        "Remove";
+
+
+    removeButton.addEventListener(
+        "click",
+        () => {
+
+            row.remove();
+
+        }
+    );
+
+
+    row.appendChild(
+        input
+    );
+
+    row.appendChild(
+        removeButton
+    );
+
+    container.appendChild(
+        row
+    );
+
+}
+
+
+/*
+ * Create a repeatable 2D-vector field.
+ */
+function createVector2ListField(
+    name,
+    field
+) {
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+    wrapper.className =
+        "field-group";
+
+    wrapper.dataset.inputName =
+        name;
+
+
+    const label =
+        document.createElement(
+            "label"
+        );
+
+    label.textContent =
+        field.label ||
+        name;
+
+
+    wrapper.appendChild(
+        label
+    );
+
+
+    const description =
+        document.createElement(
+            "div"
+        );
+
+    description.className =
+        "field-description";
+
+    description.textContent =
+        field.description ||
+        "Enter one or more [Fx, Fy] vectors.";
+
+    wrapper.appendChild(
+        description
+    );
+
+
+    const valuesContainer =
+        document.createElement(
+            "div"
+        );
+
+    valuesContainer.className =
+        "variadic-values";
+
+
+    const defaults =
+        Array.isArray(field.default) &&
+        field.default.length > 0
+        ?
+        field.default
+        :
+        [[0, 0]];
+
+
+    defaults.forEach(
+        vector => {
+
+            addVector2Value(
+                valuesContainer,
+                vector,
+                field
+            );
+
+        }
+    );
+
+
+    const addButton =
+        document.createElement(
+            "button"
+        );
+
+    addButton.type =
+        "button";
+
+    addButton.className =
+        "secondary-button";
+
+    addButton.textContent =
+        "Add Force";
+
+
+    addButton.addEventListener(
+        "click",
+        () => {
+
+            addVector2Value(
+                valuesContainer,
+                [0, 0],
+                field
+            );
+
+        }
+    );
+
+
+    wrapper.appendChild(
+        valuesContainer
+    );
+
+    wrapper.appendChild(
+        addButton
+    );
+
+
+    return wrapper;
+
+}
+
+
+function addVector2Value(
+    container,
+    vector,
+    field
+) {
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+    row.className =
+        "variadic-row";
+
+
+    const xInput =
+        document.createElement(
+            "input"
+        );
+
+    xInput.type =
+        "number";
+
+    xInput.step =
+        "any";
+
+    xInput.value =
+        Array.isArray(vector)
+        ?
+        vector[0]
+        :
+        0;
+
+    xInput.placeholder =
+        "Fx";
+
+
+    const yInput =
+        document.createElement(
+            "input"
+        );
+
+    yInput.type =
+        "number";
+
+    yInput.step =
+        "any";
+
+    yInput.value =
+        Array.isArray(vector)
+        ?
+        vector[1]
+        :
+        0;
+
+    yInput.placeholder =
+        "Fy";
+
+
+    if (
+        field.minimum !== undefined &&
+        field.minimum !== null
+    ) {
+
+        xInput.min =
+            field.minimum;
+
+        yInput.min =
+            field.minimum;
+
+    }
+
+
+    if (
+        field.maximum !== undefined &&
+        field.maximum !== null
+    ) {
+
+        xInput.max =
+            field.maximum;
+
+        yInput.max =
+            field.maximum;
+
+    }
+
+
+    const removeButton =
+        document.createElement(
+            "button"
+        );
+
+    removeButton.type =
+        "button";
+
+    removeButton.className =
+        "secondary-button";
+
+    removeButton.textContent =
+        "Remove";
+
+
+    removeButton.addEventListener(
+        "click",
+        () => {
+
+            row.remove();
+
+        }
+    );
+
+
+    row.appendChild(
+        xInput
+    );
+
+    row.appendChild(
+        yInput
+    );
+
+    row.appendChild(
+        removeButton
+    );
+
+    container.appendChild(
+        row
+    );
 
 }
 
@@ -1172,6 +1697,22 @@ async function calculate() {
 }
 
 
+/*
+ * Collect all calculator inputs.
+ *
+ * Standard fields:
+ *     inputs[name] = value
+ *
+ * number_list:
+ *     inputs[name] = [value1, value2, ...]
+ *
+ * vector2_list:
+ *     inputs[name] = [
+ *         [x1, y1],
+ *         [x2, y2],
+ *         ...
+ *     ]
+ */
 function collectInputs() {
 
     const form =
@@ -1181,20 +1722,189 @@ function collectInputs() {
     const inputs = {};
 
 
-    const elements =
-        form.querySelectorAll(
-            "input, select"
-        );
+    const metadataInputs =
+        currentMetadata &&
+        currentMetadata.inputs
+        ?
+        currentMetadata.inputs
+        :
+        {};
 
 
     for (
-        const element
-        of elements
+        const [
+            name,
+            field
+        ]
+        of Object.entries(
+            metadataInputs
+        )
     ) {
 
+        /*
+         * ----------------------------------------------------
+         * REPEATABLE SCALAR VALUES
+         * ----------------------------------------------------
+         */
+
         if (
-            !element.name
+            field.type ===
+            "number_list"
         ) {
+
+            const wrapper =
+                form.querySelector(
+                    `[data-input-name="${name}"]`
+                );
+
+
+            if (!wrapper) {
+
+                continue;
+
+            }
+
+
+            const elements =
+                wrapper.querySelectorAll(
+                    'input[type="number"]'
+                );
+
+
+            const values = [];
+
+
+            for (
+                const element
+                of elements
+            ) {
+
+                if (
+                    element.value === ""
+                ) {
+
+                    continue;
+
+                }
+
+
+                values.push(
+                    Number(
+                        element.value
+                    )
+                );
+
+            }
+
+
+            inputs[name] =
+                values;
+
+            continue;
+
+        }
+
+
+        /*
+         * ----------------------------------------------------
+         * REPEATABLE 2D VECTORS
+         * ----------------------------------------------------
+         */
+
+        if (
+            field.type ===
+            "vector2_list"
+        ) {
+
+            const wrapper =
+                form.querySelector(
+                    `[data-input-name="${name}"]`
+                );
+
+
+            if (!wrapper) {
+
+                continue;
+
+            }
+
+
+            const rows =
+                wrapper.querySelectorAll(
+                    ".variadic-row"
+                );
+
+
+            const vectors = [];
+
+
+            for (
+                const row
+                of rows
+            ) {
+
+                const numberInputs =
+                    row.querySelectorAll(
+                        'input[type="number"]'
+                    );
+
+
+                if (
+                    numberInputs.length <
+                    2
+                ) {
+
+                    continue;
+
+                }
+
+
+                const x =
+                    numberInputs[0].value;
+
+                const y =
+                    numberInputs[1].value;
+
+
+                if (
+                    x === "" ||
+                    y === ""
+                ) {
+
+                    continue;
+
+                }
+
+
+                vectors.push([
+                    Number(x),
+                    Number(y),
+                ]);
+
+            }
+
+
+            inputs[name] =
+                vectors;
+
+            continue;
+
+        }
+
+
+        /*
+         * ----------------------------------------------------
+         * STANDARD SCALAR INPUT
+         * ----------------------------------------------------
+         */
+
+        const element =
+            form.querySelector(
+                `[name="${name}"]`
+            );
+
+
+        if (!element) {
 
             continue;
 
@@ -1206,8 +1916,7 @@ function collectInputs() {
 
 
         if (
-            element.type
-            ===
+            element.type ===
             "number"
             &&
             value !== ""
@@ -1219,9 +1928,7 @@ function collectInputs() {
         }
 
 
-        inputs[
-            element.name
-        ] =
+        inputs[name] =
             value;
 
     }
@@ -1232,25 +1939,32 @@ function collectInputs() {
 }
 
 
-function renderResults(
-    results
-) {
+
+function renderResults(results) {
 
     const container =
         $("results");
 
-
     container.innerHTML = "";
+
+    if (
+        !results ||
+        typeof results !== "object"
+    ) {
+
+        container.textContent =
+            "No results returned.";
+
+        $("result-panel")
+            .classList.remove("hidden");
+
+        return;
+    }
 
 
     for (
-        const [
-            key,
-            value
-        ]
-        of Object.entries(
-            results
-        )
+        const [name, value]
+        of Object.entries(results)
     ) {
 
         const row =
@@ -1258,48 +1972,41 @@ function renderResults(
                 "div"
             );
 
-
         row.className =
             "result-row";
 
 
-        const name =
+        const label =
             document.createElement(
-                "span"
+                "div"
             );
 
+        label.className =
+            "result-label";
 
-        name.textContent =
-            formatLabel(
-                key
-            );
+        label.textContent =
+            formatResultLabel(name);
 
 
         const resultValue =
             document.createElement(
-                "span"
+                "div"
             );
-
 
         resultValue.className =
             "result-value";
 
-
         resultValue.textContent =
-            formatValue(
-                value
-            );
+            formatResultValue(value);
 
 
         row.appendChild(
-            name
+            label
         );
-
 
         row.appendChild(
             resultValue
         );
-
 
         container.appendChild(
             row
@@ -1309,55 +2016,50 @@ function renderResults(
 
 
     $("result-panel")
-        .classList
-        .remove(
-            "hidden"
-        );
+        .classList.remove("hidden");
 
 }
 
 
-function formatLabel(
-    value
-) {
+function formatResultLabel(name) {
 
-    return value
+    const outputMetadata =
+        currentMetadata &&
+        currentMetadata.outputs
+        ?
+        currentMetadata.outputs[name]
+        :
+        null;
 
-        .replace(
-            /_/g,
-            " "
-        )
-
-        .replace(
-            /\b\w/g,
-            letter =>
-                letter.toUpperCase()
-        );
-
-}
-
-
-function formatValue(
-    value
-) {
 
     if (
-        typeof value
-        ===
-        "number"
+        outputMetadata &&
+        outputMetadata.label
     ) {
 
-        return Number(
-            value.toPrecision(12)
-        ).toString();
+        return outputMetadata.label;
 
     }
 
 
+    return name
+        .replace(
+            /_/g,
+            " "
+        )
+        .replace(
+            /\b\w/g,
+            character =>
+                character.toUpperCase()
+        );
+
+}
+
+
+function formatResultValue(value) {
+
     if (
-        typeof value
-        ===
-        "object"
+        Array.isArray(value)
     ) {
 
         return JSON.stringify(
@@ -1367,9 +2069,38 @@ function formatValue(
     }
 
 
-    return String(
-        value
-    );
+    if (
+        value !== null &&
+        typeof value === "object"
+    ) {
+
+        return JSON.stringify(
+            value
+        );
+
+    }
+
+
+    if (
+        typeof value === "number"
+    ) {
+
+        return Number.isInteger(
+            value
+        )
+        ?
+        String(value)
+        :
+        String(
+            Number(
+                value.toPrecision(12)
+            )
+        );
+
+    }
+
+
+    return String(value);
 
 }
 

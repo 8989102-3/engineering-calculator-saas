@@ -114,23 +114,63 @@ class FunctionCalculator(Calculator):
         """
         Execute the underlying physics function.
 
-        Only parameters accepted by the function are
-        passed through.
+        Normal parameters are passed as keyword arguments.
+
+        Variadic positional parameters such as:
+
+            def f(*values):
+
+        are supplied through the corresponding input
+        collection and expanded positionally.
         """
 
         signature = inspect.signature(
             self.function
         )
 
-        accepted = {}
+        positional_args = []
+        keyword_args = {}
 
-        for parameter_name in signature.parameters:
-            if parameter_name in inputs:
-                accepted[parameter_name] = (
-                    inputs[parameter_name]
+        for parameter in signature.parameters.values():
+
+            if parameter.kind is (
+                inspect.Parameter.VAR_POSITIONAL
+            ):
+
+                values = inputs.get(
+                    parameter.name
                 )
 
-        result = self.function(**accepted)
+                if values is None:
+                    values = []
+
+                if not isinstance(
+                    values,
+                    (list, tuple),
+                ):
+                    raise ValueError(
+                        f"Input '{parameter.name}' "
+                        f"must be a list or tuple."
+                    )
+
+                positional_args.extend(
+                    values
+                )
+
+                continue
+
+            if parameter.name in inputs:
+
+                keyword_args[
+                    parameter.name
+                ] = inputs[
+                    parameter.name
+                ]
+
+        result = self.function(
+            *positional_args,
+            **keyword_args,
+        )
 
         return {
             "result": result,
