@@ -82,3 +82,78 @@ def radians_to_degrees(
 ) -> float:
 
     return math.degrees(radians)
+
+def arcsine(value):
+    """
+    Inverse sine in radians.
+    """
+
+    import math
+
+    return math.asin(float(value))
+
+def arccosine(value):
+    """
+    Inverse cosine in radians.
+    """
+
+    import math
+
+    return math.acos(float(value))
+
+def arctangent(value):
+    """
+    Inverse tangent in radians.
+    """
+
+    import math
+
+    return math.atan(float(value))
+
+def sinc(value):
+    """
+    Normalized sinc function:
+
+        sinc(x) = sin(x) / x
+
+    with sinc(0) = 1.
+    """
+
+    import math
+
+    value = float(value)
+
+    if value == 0.0:
+        return 1.0
+
+    return math.sin(value) / value
+
+def sine(value):
+    import math
+    return math.sin(float(value))
+
+def cosine(value):
+    import math
+    return math.cos(float(value))
+
+def tangent(value):
+    import math
+    return math.tan(float(value))
+
+def degree_sine(value):
+    import math
+    return math.sin(
+        math.radians(float(value))
+    )
+
+def degree_cosine(value):
+    import math
+    return math.cos(
+        math.radians(float(value))
+    )
+
+def degree_tangent(value):
+    import math
+    return math.tan(
+        math.radians(float(value))
+    )

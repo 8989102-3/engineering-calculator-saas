@@ -1,0 +1,118 @@
+"""
+Electromagnetism Phase 1 calculator adapters.
+"""
+
+from backend.calculators.electromagnetism.electrostatics import (
+    coulomb_force,
+    coulomb_force_signed,
+    electric_field_point_charge,
+    electric_field_point_charge_signed,
+    electric_potential_point_charge,
+    electric_force_from_field,
+    electric_potential_energy,
+    electric_field_superposition,
+    electric_potential_superposition,
+    electric_field_vector_superposition,
+    electric_field_magnitude,
+    electric_dipole_moment,
+    dipole_electric_potential,
+    dipole_electric_field_axial,
+    dipole_electric_field_equatorial,
+    electric_flux,
+    gauss_enclosed_charge,
+    gauss_electric_field_point_charge,
+)
+
+
+CALCULATORS = {
+
+    "electromagnetism-coulomb-force": {
+        "function": coulomb_force,
+        "inputs": ["q1", "q2", "distance"],
+    },
+
+    "electromagnetism-coulomb-force-signed": {
+        "function": coulomb_force_signed,
+        "inputs": ["q1", "q2", "distance"],
+    },
+
+    "electromagnetism-electric-field-point-charge": {
+        "function": electric_field_point_charge,
+        "inputs": ["charge", "distance"],
+    },
+
+    "electromagnetism-electric-field-point-charge-signed": {
+        "function": electric_field_point_charge_signed,
+        "inputs": ["charge", "distance"],
+    },
+
+    "electromagnetism-electric-potential-point-charge": {
+        "function": electric_potential_point_charge,
+        "inputs": ["charge", "distance"],
+    },
+
+    "electromagnetism-electric-force-from-field": {
+        "function": electric_force_from_field,
+        "inputs": ["charge", "electric_field"],
+    },
+
+    "electromagnetism-electric-potential-energy": {
+        "function": electric_potential_energy,
+        "inputs": ["q1", "q2", "distance"],
+    },
+
+    "electromagnetism-electric-field-superposition": {
+        "function": electric_field_superposition,
+        "inputs": ["fields"],
+    },
+
+    "electromagnetism-electric-potential-superposition": {
+        "function": electric_potential_superposition,
+        "inputs": ["potentials"],
+    },
+
+    "electromagnetism-electric-field-vector-superposition": {
+        "function": electric_field_vector_superposition,
+        "inputs": ["fields"],
+    },
+
+    "electromagnetism-electric-field-magnitude": {
+        "function": electric_field_magnitude,
+        "inputs": ["field_vector"],
+    },
+
+    "electromagnetism-electric-dipole-moment": {
+        "function": electric_dipole_moment,
+        "inputs": ["charge", "separation_vector"],
+    },
+
+    "electromagnetism-dipole-electric-potential": {
+        "function": dipole_electric_potential,
+        "inputs": ["moment", "distance", "theta"],
+    },
+
+    "electromagnetism-dipole-electric-field-axial": {
+        "function": dipole_electric_field_axial,
+        "inputs": ["moment", "distance"],
+    },
+
+    "electromagnetism-dipole-electric-field-equatorial": {
+        "function": dipole_electric_field_equatorial,
+        "inputs": ["moment", "distance"],
+    },
+
+    "electromagnetism-electric-flux": {
+        "function": electric_flux,
+        "inputs": ["electric_field", "area", "theta"],
+    },
+
+    "electromagnetism-gauss-enclosed-charge": {
+        "function": gauss_enclosed_charge,
+        "inputs": ["electric_flux_value"],
+    },
+
+    "electromagnetism-gauss-electric-field-point-charge": {
+        "function": gauss_electric_field_point_charge,
+        "inputs": ["enclosed_charge", "distance"],
+    },
+}

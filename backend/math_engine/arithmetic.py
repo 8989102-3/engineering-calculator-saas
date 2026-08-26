@@ -57,3 +57,6 @@ def product_values(
         result *= value
 
     return result
+
+def absolute_value(value):
+    return abs(value)

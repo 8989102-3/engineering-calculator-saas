@@ -65,3 +65,33 @@ def absolute_value(
 ) -> float:
 
     return abs(value)
+
+
+# ============================================================
+# CUBE ROOT
+# ============================================================
+
+def cube_root(value):
+    """
+    Return the real cube root of value.
+
+    Unlike value ** (1 / 3), this implementation correctly
+    handles negative real values.
+
+    Examples
+    --------
+    cube_root(8)  -> 2.0
+    cube_root(27) -> 3.0
+    cube_root(-8) -> -2.0
+    """
+
+    value = float(value)
+
+    if value == 0.0:
+        return 0.0
+
+    if value < 0.0:
+        return -((-value) ** (1.0 / 3.0))
+
+    return value ** (1.0 / 3.0)
+

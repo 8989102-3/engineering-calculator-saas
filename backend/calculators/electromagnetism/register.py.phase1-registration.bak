@@ -1,0 +1,15 @@
+"""
+Electromagnetism module registration.
+"""
+from backend.calculators.electromagnetism.electrostatics_calculators import CALCULATORS
+
+def register_electromagnetism_calculators(registry):
+    """
+    Register all Phase 1 electromagnetism calculators.
+
+    Supports the project's existing CalculatorRegistry-style
+    interface through registry.register().
+    """
+    for calculator_id, specification in CALCULATORS.items():
+        registry.register(specification['function'])
+    return len(CALCULATORS)
